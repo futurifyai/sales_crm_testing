@@ -1,0 +1,1408 @@
+{
+  "info": {
+    "_postman_id": "fe342711-0201-400e-a858-f6a32f4bf01e",
+    "name": "sales-crm-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "37416783"
+  },
+  "item": [
+    {
+      "name": "register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"first_name\": \"John\",\r\n  \"last_name\": \"Doe\",\r\n  \"admin_email\": \"john@gmail.com\",\r\n  \"admin_mobile\": \"8210896121\",\r\n  \"admin_password\": \"Password@123\",\r\n  \"sub_domain\": \"johncrm\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/register",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "activate_account",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"activation_code\": \"123456\",\r\n  \"mobile_activation_code\": \"123456\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/activate/12",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "activate",
+            "12"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"mp@allegientservices.com\",\r\n  \"password\": \"RtusmA@2050@#@\",\r\n  \"nocaptcha\": \"captcha-token\",\r\n  \"log_in\": true\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/login",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create contact",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk3NDc3MTMsImV4cCI6MTc3MDk1NzMxM30.OS1kb-6c40AuRQjDtRk1W6satqJs9Z90X5ZEz7P8UTI",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"John Doe\",\r\n  \"org_name\": \"Acme Corp\",\r\n  \"email\": \"john@example.com\",\r\n  \"website\": \"https://acme.com\",\r\n  \"office_phone\": \"1234567890\",\r\n  \"mobile\": \"9876543210\",\r\n  \"assigned_to\": \"Manager1\",\r\n  \"sla_name\": \"Standard\",\r\n  \"report_to\": \"CEO\",\r\n  \"title\": \"Sales Manager\",\r\n  \"department\": \"Sales\",\r\n  \"billing_country\": \"USA\",\r\n  \"billing_state\": \"California\",\r\n  \"shipping_country\": \"USA\",\r\n  \"shipping_state\": \"California\",\r\n  \"billing_city\": \"San Francisco\",\r\n  \"billing_zipcode\": \"94105\",\r\n  \"shipping_city\": \"San Francisco\",\r\n  \"shipping_zipcode\": \"94105\",\r\n  \"billing_address\": \"123 Main St\",\r\n  \"shipping_address\": \"123 Main St\",\r\n  \"description\": \"Important customer\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/contact/create",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "contact",
+            "create"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "contact getById",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk3NDc3MTMsImV4cCI6MTc3MDk1NzMxM30.OS1kb-6c40AuRQjDtRk1W6satqJs9Z90X5ZEz7P8UTI",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"mp@allegientservices.com\",\r\n  \"password\": \"RtusmA@2050@#@\",\r\n  \"nocaptcha\": \"captcha-token\",\r\n  \"log_in\": true\r\n}\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/contact/4016",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "contact",
+            "4016"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update Contact",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk3NDc3MTMsImV4cCI6MTc3MDk1NzMxM30.OS1kb-6c40AuRQjDtRk1W6satqJs9Z90X5ZEz7P8UTI",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 4016,\r\n  \"name\": \"John Updated\",\r\n  \"org_name\": \"Acme Corp\",\r\n  \"email\": \"john.updated@example.com\",\r\n  \"mobile\": \"9876543210\",\r\n  \"department\": \"Sales\",\r\n  \"description\": \"Updated contact info\"\r\n}\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/contact/update",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "contact",
+            "update"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete contact",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk3NDc3MTMsImV4cCI6MTc3MDk1NzMxM30.OS1kb-6c40AuRQjDtRk1W6satqJs9Z90X5ZEz7P8UTI",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"mp@allegientservices.com\",\r\n  \"password\": \"RtusmA@2050@#@\",\r\n  \"nocaptcha\": \"captcha-token\",\r\n  \"log_in\": true\r\n}\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/contact/4016",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "contact",
+            "4016"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete bulk contact",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/api/auth/contact/delete-bulk",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "contact",
+            "delete-bulk"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "org details",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk3NjU3OTEsImV4cCI6MTc3MDk3NTM5MX0.Nz7erbfWVx3ASYtuWS1N99E0UpgzLKM_xfurOtkGgeo",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"org_name\": \"Acme Corp\"\r\n}\r\n\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/contact/org-details",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "contact",
+            "org-details"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get contact",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk3NjU3OTEsImV4cCI6MTc3MDk3NTM5MX0.Nz7erbfWVx3ASYtuWS1N99E0UpgzLKM_xfurOtkGgeo",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"org_name\": \"Acme Corp\"\r\n}\r\n\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/contact/list",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "contact",
+            "list"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "import",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk3NjU3OTEsImV4cCI6MTc3MDk3NTM5MX0.Nz7erbfWVx3ASYtuWS1N99E0UpgzLKM_xfurOtkGgeo",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"org_name\": \"Acme Corp\"\r\n}\r\n\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/contact/import",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "contact",
+            "import"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "check-contact",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk3NjU3OTEsImV4cCI6MTc3MDk3NTM5MX0.Nz7erbfWVx3ASYtuWS1N99E0UpgzLKM_xfurOtkGgeo",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"contact_name\": \"John\"\r\n}\r\n\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/contact/check-contact",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "contact",
+            "check-contact"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create org",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk4MzUxMjIsImV4cCI6MTc3MTA0NDcyMn0.7OCnwH1bNZXqWJKI2-jD-wQltSPkC1fAIBwpCC68rTA",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"org_name\": \"ABC Technologies\",\r\n  \"cust_types\": \"Customer\",\r\n  \"website\": \"https://abctech.com\",\r\n  \"assigned_to\": \"Admin\",\r\n  \"sla_name\": \"Standard SLA\",\r\n\r\n  \"ownership\": \"Admin\",\r\n  \"primary_contact\": \"Rahul Sharma\",\r\n  \"email\": \"rahul@abctech.com\",\r\n  \"mobile\": \"9876543210\",\r\n  \"office_phone\": \"022123456\",\r\n\r\n  \"employees\": \"50\",\r\n  \"industry\": \"IT Services\",\r\n  \"annual_revenue\": \"5000000\",\r\n  \"type\": \"Private\",\r\n  \"region\": \"India\",\r\n  \"sic_code\": \"1234\",\r\n  \"gstin\": \"27ABCDE1234F1Z5\",\r\n  \"panno\": \"ABCDE1234F\",\r\n\r\n  \"billing_country\": \"India\",\r\n  \"billing_state\": \"Maharashtra\",\r\n  \"billing_city\": \"Mumbai\",\r\n  \"billing_zipcode\": \"400001\",\r\n  \"billing_address\": \"Andheri East\",\r\n\r\n  \"shipping_country\": \"India\",\r\n  \"shipping_state\": \"Maharashtra\",\r\n  \"shipping_city\": \"Mumbai\",\r\n  \"shipping_zipcode\": \"400001\",\r\n  \"shipping_address\": \"Andheri East\",\r\n\r\n  \"description\": \"New customer onboarding\",\r\n\r\n  \"contact_name_batch\": [\"Amit Shah\", \"Neha Verma\"],\r\n  \"email_batch\": [\"amit@abctech.com\", \"neha@abctech.com\"],\r\n  \"phone_batch\": [\"022111111\", \"022222222\"],\r\n  \"mobile_batch\": [\"9000000001\", \"9000000002\"]\r\n}\r\n\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/org/create",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "org",
+            "create"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getorgById",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk4MzUxMjIsImV4cCI6MTc3MTA0NDcyMn0.7OCnwH1bNZXqWJKI2-jD-wQltSPkC1fAIBwpCC68rTA",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"mp@allegientservices.com\",\r\n  \"password\": \"RtusmA@2050@#@\",\r\n  \"nocaptcha\": \"captcha-token\",\r\n  \"log_in\": true\r\n}\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/org/3615",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "org",
+            "3615"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update org",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk4MzUxMjIsImV4cCI6MTc3MTA0NDcyMn0.7OCnwH1bNZXqWJKI2-jD-wQltSPkC1fAIBwpCC68rTA",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 3615,\r\n  \"org_name\": \"ABC Technologies Pvt Ltd\",\r\n  \"cust_types\": \"Customer\",\r\n  \"primary_contact\": \"Rahul Sharma\",\r\n  \"email\": \"rahulupdate@abctech.com\",\r\n  \"mobile\": \"9876543210\",\r\n  \"billing_country\": \"India\",\r\n  \"billing_state\": \"Maharashtra\",\r\n  \"billing_city\": \"Mumbai\",\r\n  \"billing_zipcode\": \"400001\",\r\n  \"billing_address\": \"Andheri East\",\r\n  \"shipping_country\": \"India\",\r\n  \"shipping_state\": \"Maharashtra\",\r\n  \"shipping_city\": \"Mumbai\",\r\n  \"shipping_zipcode\": \"400001\",\r\n  \"shipping_address\": \"Andheri East\",\r\n  \"description\": \"Updated organization info\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/org/update",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "org",
+            "update"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete org",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk4MzUxMjIsImV4cCI6MTc3MTA0NDcyMn0.7OCnwH1bNZXqWJKI2-jD-wQltSPkC1fAIBwpCC68rTA",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseURL}}/api/auth/org/:id",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "org",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": ""
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete bulk org",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk4MzUxMjIsImV4cCI6MTc3MTA0NDcyMn0.7OCnwH1bNZXqWJKI2-jD-wQltSPkC1fAIBwpCC68rTA",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"checkbox_value\": [3615, 3616, 3617]\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/org/delete_bulk",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "org",
+            "delete_bulk"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "auto complete org",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "org details",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk4MzUxMjIsImV4cCI6MTc3MTA0NDcyMn0.7OCnwH1bNZXqWJKI2-jD-wQltSPkC1fAIBwpCC68rTA",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"org_name\": \"ABC Technologies Pvt Ltd\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/org/org-details",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "org",
+            "org-details"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create lead",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk3NjU3OTEsImV4cCI6MTc3MDk3NTM5MX0.Nz7erbfWVx3ASYtuWS1N99E0UpgzLKM_xfurOtkGgeo",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Website Lead\",\r\n  \"org_name\": \"ABC Technologies\",\r\n  \"email\": \"abc@test.com\",\r\n  \"mobile\": \"9876543210\",\r\n  \"office_phone\": \"123456789\",\r\n  \"assigned_to\": \"user@test.com\",\r\n  \"assigned_to_name\": \"Rahul\",\r\n  \"org_id_act\": 12,\r\n  \"cnt_id_act\": 5,\r\n  \"contact_name\": \"Rahul Sharma\",\r\n  \"lead_owner\": \"Mahendra\",\r\n  \"lead_source\": \"Cold Call\",\r\n  \"lead_status\": \"Contacted\",\r\n  \"industry\": \"Manufacturing\",\r\n  \"employees\": \"123\",\r\n\r\n  \"annual_revenue\": \"5000000\",\r\n  \"rating\": \"Hot\",\r\n  \"website\": \"https://abctechnologies.com\",\r\n  \"secondary_email\": \"support@abctechnologies.com\",\r\n\r\n  \"billing_country\": \"India\",\r\n  \"billing_state\": \"Maharashtra\",\r\n  \"billing_city\": \"Mumbai\",\r\n  \"billing_zipcode\": \"400001\",\r\n  \"billing_address\": \"Andheri East\",\r\n\r\n  \"shipping_country\": \"India\",\r\n  \"shipping_state\": \"Maharashtra\",\r\n  \"shipping_city\": \"Mumbai\",\r\n  \"shipping_zipcode\": \"400001\",\r\n  \"shipping_address\": \"Andheri East\",\r\n\r\n  \"product_name\": [\"Website\"],\r\n  \"quantity\": [\"1\"],\r\n  \"unit_price\": [\"50,000\"],\r\n  \"total\": [\"50,000\"],\r\n  \"pro_description\": [\"Corporate website\"],\r\n\r\n  \"initial_total\": \"50,000\",\r\n  \"discount\": \"0\",\r\n  \"sub_total\": \"50,000\"\r\n}\r\n\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/leads/create",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "leads",
+            "create"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getLeadById",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk3NjU3OTEsImV4cCI6MTc3MDk3NTM5MX0.Nz7erbfWVx3ASYtuWS1N99E0UpgzLKM_xfurOtkGgeo",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseURL}}/api/v1/leads/1",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "leads",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update Lead",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk3NjU3OTEsImV4cCI6MTc3MDk3NTM5MX0.Nz7erbfWVx3ASYtuWS1N99E0UpgzLKM_xfurOtkGgeo",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 1,\r\n  \"name\": \"Website Lead Updated\",\r\n  \"org_name\": \"ABC Technologies\",\r\n  \"email\": \"abc@test.com\",\r\n  \"mobile\": \"9876543210\",\r\n  \"assigned_to\": \"user@test.com\",\r\n  \"assigned_to_name\": \"Rahul\",\r\n  \"product_name\": [\"Website\"],\r\n  \"quantity\": [\"1\"],\r\n  \"unit_price\": [\"50,000\"],\r\n  \"total\": [\"50,000\"],\r\n  \"pro_description\": [\"Corporate website\"],\r\n  \"initial_total\": \"50,000\",\r\n  \"discount\": \"0\",\r\n  \"sub_total\": \"50,000\",\r\n  \"billing_country\": \"India\",\r\n  \"billing_state\": \"Maharashtra\",\r\n  \"billing_city\": \"Mumbai\",\r\n  \"billing_zipcode\": \"400001\",\r\n  \"billing_address\": \"Andheri East\",\r\n  \"shipping_country\": \"India\",\r\n  \"shipping_state\": \"Maharashtra\",\r\n  \"shipping_city\": \"Mumbai\",\r\n  \"shipping_zipcode\": \"400001\",\r\n  \"shipping_address\": \"Andheri East\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/leads/update",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "leads",
+            "update"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete lead",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk3NjU3OTEsImV4cCI6MTc3MDk3NTM5MX0.Nz7erbfWVx3ASYtuWS1N99E0UpgzLKM_xfurOtkGgeo",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Website Lead\",\r\n  \"org_name\": \"ABC Technologies\",\r\n  \"email\": \"abc@test.com\",\r\n  \"mobile\": \"9876543210\",\r\n  \"office_phone\": \"123456789\",\r\n  \"assigned_to\": \"user@test.com\",\r\n  \"assigned_to_name\": \"Rahul\",\r\n  \"org_id_act\": 12,\r\n  \"cnt_id_act\": 5,\r\n  \"contact_name\": \"Rahul Sharma\",\r\n  \"lead_owner\": \"Mahendra\",\r\n  \"lead_source\": \"Cold Call\",\r\n  \"lead_status\": \"Contacted\",\r\n  \"industry\": \"Manufacturing\",\r\n  \"employees\": \"123\",\r\n\r\n  \"annual_revenue\": \"5000000\",\r\n  \"rating\": \"Hot\",\r\n  \"website\": \"https://abctechnologies.com\",\r\n  \"secondary_email\": \"support@abctechnologies.com\",\r\n\r\n  \"billing_country\": \"India\",\r\n  \"billing_state\": \"Maharashtra\",\r\n  \"billing_city\": \"Mumbai\",\r\n  \"billing_zipcode\": \"400001\",\r\n  \"billing_address\": \"Andheri East\",\r\n\r\n  \"shipping_country\": \"India\",\r\n  \"shipping_state\": \"Maharashtra\",\r\n  \"shipping_city\": \"Mumbai\",\r\n  \"shipping_zipcode\": \"400001\",\r\n  \"shipping_address\": \"Andheri East\",\r\n\r\n  \"product_name\": [\"Website\"],\r\n  \"quantity\": [\"1\"],\r\n  \"unit_price\": [\"50,000\"],\r\n  \"total\": [\"50,000\"],\r\n  \"pro_description\": [\"Corporate website\"],\r\n\r\n  \"initial_total\": \"50,000\",\r\n  \"discount\": \"0\",\r\n  \"sub_total\": \"50,000\"\r\n}\r\n\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/leads/:id",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "leads",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": ""
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete bulk lead",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk3NjU3OTEsImV4cCI6MTc3MDk3NTM5MX0.Nz7erbfWVx3ASYtuWS1N99E0UpgzLKM_xfurOtkGgeo",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Website Lead\",\r\n  \"org_name\": \"ABC Technologies\",\r\n  \"email\": \"abc@test.com\",\r\n  \"mobile\": \"9876543210\",\r\n  \"office_phone\": \"123456789\",\r\n  \"assigned_to\": \"user@test.com\",\r\n  \"assigned_to_name\": \"Rahul\",\r\n  \"org_id_act\": 12,\r\n  \"cnt_id_act\": 5,\r\n  \"contact_name\": \"Rahul Sharma\",\r\n  \"lead_owner\": \"Mahendra\",\r\n  \"lead_source\": \"Cold Call\",\r\n  \"lead_status\": \"Contacted\",\r\n  \"industry\": \"Manufacturing\",\r\n  \"employees\": \"123\",\r\n\r\n  \"annual_revenue\": \"5000000\",\r\n  \"rating\": \"Hot\",\r\n  \"website\": \"https://abctechnologies.com\",\r\n  \"secondary_email\": \"support@abctechnologies.com\",\r\n\r\n  \"billing_country\": \"India\",\r\n  \"billing_state\": \"Maharashtra\",\r\n  \"billing_city\": \"Mumbai\",\r\n  \"billing_zipcode\": \"400001\",\r\n  \"billing_address\": \"Andheri East\",\r\n\r\n  \"shipping_country\": \"India\",\r\n  \"shipping_state\": \"Maharashtra\",\r\n  \"shipping_city\": \"Mumbai\",\r\n  \"shipping_zipcode\": \"400001\",\r\n  \"shipping_address\": \"Andheri East\",\r\n\r\n  \"product_name\": [\"Website\"],\r\n  \"quantity\": [\"1\"],\r\n  \"unit_price\": [\"50,000\"],\r\n  \"total\": [\"50,000\"],\r\n  \"pro_description\": [\"Corporate website\"],\r\n\r\n  \"initial_total\": \"50,000\",\r\n  \"discount\": \"0\",\r\n  \"sub_total\": \"50,000\"\r\n}\r\n\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/leads/delete_bulk",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "leads",
+            "delete_bulk"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getAssignedLeadsSummary",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3Njk3NjU3OTEsImV4cCI6MTc3MDk3NTM5MX0.Nz7erbfWVx3ASYtuWS1N99E0UpgzLKM_xfurOtkGgeo",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ajax-list-assigned",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3NzAwMDk0ODIsImV4cCI6MTc3MTIxOTA4Mn0.mkDC4t6P1A9VohqlX2kXxuTiZOMc1RUs7VboBbgCePQ",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/leads/ajax-list-assigned",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "leads",
+            "ajax-list-assigned"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create quotation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3NzAwMDk0ODIsImV4cCI6MTc3MTIxOTA4Mn0.mkDC4t6P1A9VohqlX2kXxuTiZOMc1RUs7VboBbgCePQ",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"form_type\": \"add\",\r\n\r\n  \"opportunity_id\": \"\",\r\n\r\n  \"owner\": \"Admin\",\r\n  \"org_name\": \"Allegient Services Pvt Ltd\",\r\n  \"org_id_act\": 12,\r\n  \"cnt_id_act\": 25,\r\n\r\n  \"subject\": \"Quotation for CRM Development\",\r\n  \"contact_name\": \"Manish Patel\",\r\n  \"opp_name\": \"CRM Opportunity\",\r\n  \"quote_stage\": \"Draft\",\r\n  \"valid_until\": \"2026-02-28\",\r\n\r\n  \"courier_docket_no\": \"DCKT12345\",\r\n  \"carrier\": \"other\",\r\n  \"other_courier_name\": \"BlueDart\",\r\n\r\n  \"email\": \"mp@allegientservices.com\",\r\n\r\n  \"billing_country\": \"India\",\r\n  \"billing_state\": \"Gujarat\",\r\n  \"billing_city\": \"Ahmedabad\",\r\n  \"billing_zipcode\": \"380015\",\r\n  \"billing_address\": \"SG Highway, Ahmedabad\",\r\n\r\n  \"shipping_country\": \"India\",\r\n  \"shipping_state\": \"Gujarat\",\r\n  \"shipping_city\": \"Ahmedabad\",\r\n  \"shipping_zipcode\": \"380015\",\r\n  \"shipping_address\": \"SG Highway, Ahmedabad\",\r\n\r\n  \"product_name\": [\"CRM Software\"],\r\n  \"quote_item_type\": [\"Product\"],\r\n  \"hsn_sac\": [\"998313\"],\r\n  \"sku\": [\"CRM-001\"],\r\n  \"gst\": [\"18\"],\r\n  \"quantity\": [\"1\"],\r\n  \"unit_price\": [\"1,00,000\"],\r\n  \"total\": [\"1,00,000\"],\r\n  \"pro_description\": [\"CRM Development with automation\"],\r\n\r\n  \"initial_total\": \"1,00,000\",\r\n  \"discountType\": \"percentage\",\r\n  \"overallDiscount\": \"10\",\r\n  \"after_discount\": \"90,000\",\r\n\r\n  \"type\": \"quotation\",\r\n\r\n  \"igst\": [\"0\"],\r\n  \"cgst\": [\"9\"],\r\n  \"sgst\": [\"9\"],\r\n\r\n  \"sub_total_with_gst\": [\"1,06,200\"],\r\n\r\n  \"extra_charge\": [\"Installation\"],\r\n  \"extra_chargevalue\": [\"5,000\"],\r\n\r\n  \"discount_price\": [\"10,000\"],\r\n\r\n  \"total_igst\": \"0\",\r\n  \"total_cgst\": \"9,000\",\r\n  \"total_sgst\": \"9,000\",\r\n\r\n  \"sub_total\": \"1,06,200\",\r\n  \"total_percent\": \"18\",\r\n\r\n  \"terms_condition\": [\r\n    \"Payment within 30 days\",\r\n    \"GST extra as applicable\"\r\n  ],\r\n\r\n  \"quotationDate\": \"2026-02-02\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/quota/create",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "quota",
+            "create"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get quota by Id",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3NzAwMDk0ODIsImV4cCI6MTc3MTIxOTA4Mn0.mkDC4t6P1A9VohqlX2kXxuTiZOMc1RUs7VboBbgCePQ",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"form_type\": \"add\",\r\n\r\n  \"opportunity_id\": \"\",\r\n\r\n  \"owner\": \"Admin\",\r\n  \"org_name\": \"Allegient Services Pvt Ltd\",\r\n  \"org_id_act\": 12,\r\n  \"cnt_id_act\": 25,\r\n\r\n  \"subject\": \"Quotation for CRM Development\",\r\n  \"contact_name\": \"Manish Patel\",\r\n  \"opp_name\": \"CRM Opportunity\",\r\n  \"quote_stage\": \"Draft\",\r\n  \"valid_until\": \"2026-02-28\",\r\n\r\n  \"courier_docket_no\": \"DCKT12345\",\r\n  \"carrier\": \"other\",\r\n  \"other_courier_name\": \"BlueDart\",\r\n\r\n  \"email\": \"mp@allegientservices.com\",\r\n\r\n  \"billing_country\": \"India\",\r\n  \"billing_state\": \"Gujarat\",\r\n  \"billing_city\": \"Ahmedabad\",\r\n  \"billing_zipcode\": \"380015\",\r\n  \"billing_address\": \"SG Highway, Ahmedabad\",\r\n\r\n  \"shipping_country\": \"India\",\r\n  \"shipping_state\": \"Gujarat\",\r\n  \"shipping_city\": \"Ahmedabad\",\r\n  \"shipping_zipcode\": \"380015\",\r\n  \"shipping_address\": \"SG Highway, Ahmedabad\",\r\n\r\n  \"product_name\": [\"CRM Software\"],\r\n  \"quote_item_type\": [\"Product\"],\r\n  \"hsn_sac\": [\"998313\"],\r\n  \"sku\": [\"CRM-001\"],\r\n  \"gst\": [\"18\"],\r\n  \"quantity\": [\"1\"],\r\n  \"unit_price\": [\"1,00,000\"],\r\n  \"total\": [\"1,00,000\"],\r\n  \"pro_description\": [\"CRM Development with automation\"],\r\n\r\n  \"initial_total\": \"1,00,000\",\r\n  \"discountType\": \"percentage\",\r\n  \"overallDiscount\": \"10\",\r\n  \"after_discount\": \"90,000\",\r\n\r\n  \"type\": \"quotation\",\r\n\r\n  \"igst\": [\"0\"],\r\n  \"cgst\": [\"9\"],\r\n  \"sgst\": [\"9\"],\r\n\r\n  \"sub_total_with_gst\": [\"1,06,200\"],\r\n\r\n  \"extra_charge\": [\"Installation\"],\r\n  \"extra_chargevalue\": [\"5,000\"],\r\n\r\n  \"discount_price\": [\"10,000\"],\r\n\r\n  \"total_igst\": \"0\",\r\n  \"total_cgst\": \"9,000\",\r\n  \"total_sgst\": \"9,000\",\r\n\r\n  \"sub_total\": \"1,06,200\",\r\n  \"total_percent\": \"18\",\r\n\r\n  \"terms_condition\": [\r\n    \"Payment within 30 days\",\r\n    \"GST extra as applicable\"\r\n  ],\r\n\r\n  \"quotationDate\": \"2026-02-02\"\r\n}\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/quota/QUT%2F2019%2F151",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "quota",
+            "QUT%2F2019%2F151"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Quotation",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3NzAwMDk0ODIsImV4cCI6MTc3MTIxOTA4Mn0.mkDC4t6P1A9VohqlX2kXxuTiZOMc1RUs7VboBbgCePQ",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 1,\r\n  \"org_name\": \"Allegient Services Pvt Ltd\",\r\n  \"org_id_act\": 5,\r\n  \"cnt_id_act\": 8,\r\n  \"subject\": \"Updated Quotation\",\r\n  \"contact_name\": \"Mahesh Jha\",\r\n  \"opp_name\": \"CRM Opportunity\",\r\n  \"quote_stage\": \"Negotiation\",\r\n  \"valid_until\": \"2026-03-31\",\r\n  \"courier_docket_no\": \"DK12345\",\r\n  \"carrier\": \"fedex\",\r\n  \"email\": \"mp@allegientservices.com\",\r\n\r\n  \"billing_country\": \"India\",\r\n  \"billing_state\": \"Gujarat\",\r\n  \"billing_city\": \"Ahmedabad\",\r\n  \"billing_zipcode\": \"380015\",\r\n  \"billing_address\": \"SG Highway\",\r\n\r\n  \"shipping_country\": \"India\",\r\n  \"shipping_state\": \"Gujarat\",\r\n  \"shipping_city\": \"Ahmedabad\",\r\n  \"shipping_zipcode\": \"380015\",\r\n  \"shipping_address\": \"SG Highway\",\r\n\r\n  \"product_name\": [\"CRM Software\"],\r\n  \"quote_item_type\": [\"Service\"],\r\n  \"hsn_sac\": [\"998313\"],\r\n  \"sku\": [\"CRM-001\"],\r\n  \"gst\": [\"18\"],\r\n  \"quantity\": [\"1\"],\r\n  \"unit_price\": [\"50000\"],\r\n  \"total\": [\"50000\"],\r\n  \"pro_description\": [\"CRM License\"],\r\n\r\n  \"initial_total\": \"50000\",\r\n  \"discountType\": \"percentage\",\r\n  \"overallDiscount\": \"10\",\r\n  \"after_discount\": \"45000\",\r\n  \"type\": \"quotation\",\r\n\r\n  \"igst\": [],\r\n  \"cgst\": [\"9\"],\r\n  \"sgst\": [\"9\"],\r\n  \"sub_total_with_gst\": [\"53100\"],\r\n\r\n  \"extra_charge\": [],\r\n  \"extra_chargevalue\": [],\r\n  \"discount_price\": [\"5000\"],\r\n\r\n  \"total_igst\": \"0\",\r\n  \"total_cgst\": \"4050\",\r\n  \"total_sgst\": \"4050\",\r\n  \"sub_total\": \"53100\",\r\n  \"total_percent\": \"18\",\r\n\r\n  \"terms_condition\": [\"Payment within 30 days\"],\r\n  \"quotationDate\": \"2026-02-02\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/quota/update",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "quota",
+            "update"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete Quotation",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3NzAwMDk0ODIsImV4cCI6MTc3MTIxOTA4Mn0.mkDC4t6P1A9VohqlX2kXxuTiZOMc1RUs7VboBbgCePQ",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseURL}}/api/v1/quota/:id",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "quota",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": ""
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "deleted Bulk Quotation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3NzAwMDk0ODIsImV4cCI6MTc3MTIxOTA4Mn0.mkDC4t6P1A9VohqlX2kXxuTiZOMc1RUs7VboBbgCePQ",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 1,\r\n  \"org_name\": \"Allegient Services Pvt Ltd\",\r\n  \"org_id_act\": 5,\r\n  \"cnt_id_act\": 8,\r\n  \"subject\": \"Updated Quotation\",\r\n  \"contact_name\": \"Mahesh Jha\",\r\n  \"opp_name\": \"CRM Opportunity\",\r\n  \"quote_stage\": \"Negotiation\",\r\n  \"valid_until\": \"2026-03-31\",\r\n  \"courier_docket_no\": \"DK12345\",\r\n  \"carrier\": \"fedex\",\r\n  \"email\": \"mp@allegientservices.com\",\r\n\r\n  \"billing_country\": \"India\",\r\n  \"billing_state\": \"Gujarat\",\r\n  \"billing_city\": \"Ahmedabad\",\r\n  \"billing_zipcode\": \"380015\",\r\n  \"billing_address\": \"SG Highway\",\r\n\r\n  \"shipping_country\": \"India\",\r\n  \"shipping_state\": \"Gujarat\",\r\n  \"shipping_city\": \"Ahmedabad\",\r\n  \"shipping_zipcode\": \"380015\",\r\n  \"shipping_address\": \"SG Highway\",\r\n\r\n  \"product_name\": [\"CRM Software\"],\r\n  \"quote_item_type\": [\"Service\"],\r\n  \"hsn_sac\": [\"998313\"],\r\n  \"sku\": [\"CRM-001\"],\r\n  \"gst\": [\"18\"],\r\n  \"quantity\": [\"1\"],\r\n  \"unit_price\": [\"50000\"],\r\n  \"total\": [\"50000\"],\r\n  \"pro_description\": [\"CRM License\"],\r\n\r\n  \"initial_total\": \"50000\",\r\n  \"discountType\": \"percentage\",\r\n  \"overallDiscount\": \"10\",\r\n  \"after_discount\": \"45000\",\r\n  \"type\": \"quotation\",\r\n\r\n  \"igst\": [],\r\n  \"cgst\": [\"9\"],\r\n  \"sgst\": [\"9\"],\r\n  \"sub_total_with_gst\": [\"53100\"],\r\n\r\n  \"extra_charge\": [],\r\n  \"extra_chargevalue\": [],\r\n  \"discount_price\": [\"5000\"],\r\n\r\n  \"total_igst\": \"0\",\r\n  \"total_cgst\": \"4050\",\r\n  \"total_sgst\": \"4050\",\r\n  \"sub_total\": \"53100\",\r\n  \"total_percent\": \"18\",\r\n\r\n  \"terms_condition\": [\"Payment within 30 days\"],\r\n  \"quotationDate\": \"2026-02-02\"\r\n}\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/quota/delete-bulk",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "quota",
+            "delete-bulk"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "view quotation",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3NzAwMDk0ODIsImV4cCI6MTc3MTIxOTA4Mn0.mkDC4t6P1A9VohqlX2kXxuTiZOMc1RUs7VboBbgCePQ",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 1,\r\n  \"org_name\": \"Allegient Services Pvt Ltd\",\r\n  \"org_id_act\": 5,\r\n  \"cnt_id_act\": 8,\r\n  \"subject\": \"Updated Quotation\",\r\n  \"contact_name\": \"Mahesh Jha\",\r\n  \"opp_name\": \"CRM Opportunity\",\r\n  \"quote_stage\": \"Negotiation\",\r\n  \"valid_until\": \"2026-03-31\",\r\n  \"courier_docket_no\": \"DK12345\",\r\n  \"carrier\": \"fedex\",\r\n  \"email\": \"mp@allegientservices.com\",\r\n\r\n  \"billing_country\": \"India\",\r\n  \"billing_state\": \"Gujarat\",\r\n  \"billing_city\": \"Ahmedabad\",\r\n  \"billing_zipcode\": \"380015\",\r\n  \"billing_address\": \"SG Highway\",\r\n\r\n  \"shipping_country\": \"India\",\r\n  \"shipping_state\": \"Gujarat\",\r\n  \"shipping_city\": \"Ahmedabad\",\r\n  \"shipping_zipcode\": \"380015\",\r\n  \"shipping_address\": \"SG Highway\",\r\n\r\n  \"product_name\": [\"CRM Software\"],\r\n  \"quote_item_type\": [\"Service\"],\r\n  \"hsn_sac\": [\"998313\"],\r\n  \"sku\": [\"CRM-001\"],\r\n  \"gst\": [\"18\"],\r\n  \"quantity\": [\"1\"],\r\n  \"unit_price\": [\"50000\"],\r\n  \"total\": [\"50000\"],\r\n  \"pro_description\": [\"CRM License\"],\r\n\r\n  \"initial_total\": \"50000\",\r\n  \"discountType\": \"percentage\",\r\n  \"overallDiscount\": \"10\",\r\n  \"after_discount\": \"45000\",\r\n  \"type\": \"quotation\",\r\n\r\n  \"igst\": [],\r\n  \"cgst\": [\"9\"],\r\n  \"sgst\": [\"9\"],\r\n  \"sub_total_with_gst\": [\"53100\"],\r\n\r\n  \"extra_charge\": [],\r\n  \"extra_chargevalue\": [],\r\n  \"discount_price\": [\"5000\"],\r\n\r\n  \"total_igst\": \"0\",\r\n  \"total_cgst\": \"4050\",\r\n  \"total_sgst\": \"4050\",\r\n  \"sub_total\": \"53100\",\r\n  \"total_percent\": \"18\",\r\n\r\n  \"terms_condition\": [\"Payment within 30 days\"],\r\n  \"quotationDate\": \"2026-02-02\"\r\n}\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/quota/view/1?download=dn",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "quota",
+            "view",
+            "1"
+          ],
+          "query": [
+            {
+              "key": "download",
+              "value": "dn"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "view quotation page",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "send-email",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"orgName\": \"Allegient Services Pvt Ltd\",\r\n  \"orgEmail\": \"client@example.com\",\r\n  \"ccEmail\": \"sales@example.com\",\r\n  \"subEmail\": \"Quotation from Allegient\",\r\n  \"descriptionTxt\": \"Please find attached quotation PDF.\",\r\n  \"invoiceurl\": \"http://localhost:5000/api/quotation/view/QUT/2019/151\",\r\n  \"quote_id\": \"QUT/2019/151\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/quota/send-email",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "quota",
+            "send-email"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create salesorder",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3NzAwMDk0ODIsImV4cCI6MTc3MTIxOTA4Mn0.mkDC4t6P1A9VohqlX2kXxuTiZOMc1RUs7VboBbgCePQ",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"opp_name\": \"CRM Opportunity\",\r\n  \"subject\": \"Updated Quotation\",\r\n  \"contact_name\": \"Mahesh Jha\",\r\n  \"owner\": \"Admin\",\r\n\r\n  \"org_name\": \"Allegient Services Pvt Ltd\",\r\n   \"org_id_act\": \"007\",\r\n   \"cnt_id_act\": \"008\",\r\n\r\n  \"quote_id\": 5825,\r\n  \"opportunity_id\": 5825,\r\n\r\n  \"po_no\": \"7770\",\r\n  \"po_date\": \"2026-02-02\",\r\n  \"status\": \"Negotiation\",\r\n\r\n  \"carrier\": \"fedex\",\r\n  \"courier_docket_no\": \"DK12345\",\r\n\r\n  \"sub_total\": \"50,000\",\r\n  \"after_discount\": \"45,000\",\r\n  \"overallDiscount\": \"10\",\r\n  \"discountType\": \"percentage\",\r\n\r\n  \"advance_payment\": \"0\",\r\n\r\n  \"terms_condition\": [\r\n    \"Payment within 30 days\"\r\n  ],\r\n\r\n  \"currentdate\": \"2026-02-02\",\r\n  \"is_newed\": 0,\r\n  \"renewal_date\": \"2026-03-31\",\r\n\r\n  \"product_name\": [\"CRM Software\"],\r\n  \"hsn_sac\": [\"998313\"],\r\n  \"sku\": [\"CRM-001\"],\r\n  \"quantity\": [1],\r\n  \"unit_price\": [\"50,000\"],\r\n  \"total\": [\"50,000\"],\r\n  \"gst\": [\"18\"],\r\n  \"pro_description\": [\"CRM License\"],\r\n\r\n  \"total_orc\": \"0\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/sales/create",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "sales",
+            "create"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "salesorder getById",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3NzAwMDk0ODIsImV4cCI6MTc3MTIxOTA4Mn0.mkDC4t6P1A9VohqlX2kXxuTiZOMc1RUs7VboBbgCePQ",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"opp_name\": \"CRM Opportunity\",\r\n  \"subject\": \"Updated Quotation\",\r\n  \"contact_name\": \"Mahesh Jha\",\r\n  \"owner\": \"Admin\",\r\n\r\n  \"org_name\": \"Allegient Services Pvt Ltd\",\r\n   \"org_id_act\": \"007\",\r\n   \"cnt_id_act\": \"008\",\r\n\r\n  \"quote_id\": 5825,\r\n  \"opportunity_id\": 5825,\r\n\r\n  \"po_no\": \"7770\",\r\n  \"po_date\": \"2026-02-02\",\r\n  \"status\": \"Negotiation\",\r\n\r\n  \"carrier\": \"fedex\",\r\n  \"courier_docket_no\": \"DK12345\",\r\n\r\n  \"sub_total\": \"50,000\",\r\n  \"after_discount\": \"45,000\",\r\n  \"overallDiscount\": \"10\",\r\n  \"discountType\": \"percentage\",\r\n\r\n  \"advance_payment\": \"0\",\r\n\r\n  \"terms_condition\": [\r\n    \"Payment within 30 days\"\r\n  ],\r\n\r\n  \"currentdate\": \"2026-02-02\",\r\n  \"is_newed\": 0,\r\n  \"renewal_date\": \"2026-03-31\",\r\n\r\n  \"product_name\": [\"CRM Software\"],\r\n  \"hsn_sac\": [\"998313\"],\r\n  \"sku\": [\"CRM-001\"],\r\n  \"quantity\": [1],\r\n  \"unit_price\": [\"50,000\"],\r\n  \"total\": [\"50,000\"],\r\n  \"gst\": [\"18\"],\r\n  \"pro_description\": [\"CRM License\"],\r\n\r\n  \"total_orc\": \"0\"\r\n}\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/sales/4480",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "sales",
+            "4480"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update salesorder",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3NzAwMDk0ODIsImV4cCI6MTc3MTIxOTA4Mn0.mkDC4t6P1A9VohqlX2kXxuTiZOMc1RUs7VboBbgCePQ",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"org_name\": \"ABC Corp\",\r\n  \"subject\": \"Updated Sales Order\",\r\n  \"contact_name\": \"John Doe\",\r\n  \"opp_name\": \"CRM Upgrade\",\r\n  \"owner\": \"Admin\",\r\n\r\n  \"product_name\": [\"CRM Software\"],\r\n  \"product_Id\": [\"PROD001\"],\r\n  \"salesorder_item_type\": [\"Product\"],\r\n  \"hsn_sac\": [\"998313\"],\r\n  \"sku\": [\"CRM-001\"],\r\n  \"gst\": [\"18\"],\r\n  \"quantity\": [\"1\"],\r\n  \"unit_price\": [\"50,000\"],\r\n  \"total\": [\"50,000\"],\r\n  \"discount_price\": [\"0\"],\r\n\r\n  \"estimate_purchase_price\": [\"30,000\"],\r\n  \"initial_est_purchase_price\": [\"30,000\"],\r\n\r\n  \"initial_total\": \"50,000\",\r\n  \"overallDiscount\": \"0\",\r\n  \"after_discount\": \"50,000\",\r\n  \"sub_total\": \"50,000\",\r\n\r\n  \"advance_payment\": \"10,000\",\r\n  \"profit_by_user\": \"20,000\",\r\n\r\n  \"total_orc\": \"0\",\r\n\r\n  \"billing_country\": \"India\",\r\n  \"billing_state\": \"Gujarat\",\r\n  \"billing_city\": \"Ahmedabad\",\r\n  \"billing_zipcode\": \"380001\",\r\n  \"billing_address\": \"ABC Street\",\r\n\r\n  \"shipping_country\": \"India\",\r\n  \"shipping_state\": \"Gujarat\",\r\n  \"shipping_city\": \"Ahmedabad\",\r\n  \"shipping_zipcode\": \"380001\",\r\n  \"shipping_address\": \"ABC Street\",\r\n\r\n  \"carrier\": \"DTDC\",\r\n  \"courier_docket_no\": \"DTDC123456\",\r\n\r\n  \"status\": \"Approved\",\r\n  \"paymentTerms\": \"Net 30\",\r\n\r\n  \"customer_company_name\": \"ABC Corp\",\r\n  \"customer_name\": \"John Doe\",\r\n  \"customer_email\": \"john@abc.com\",\r\n  \"customer_mobile\": \"9999999999\",\r\n\r\n  \"igst\": [\"0\"],\r\n  \"cgst\": [\"9\"],\r\n  \"sgst\": [\"9\"],\r\n  \"sub_total_with_gst\": [\"59,000\"],\r\n\r\n  \"extra_charge\": [],\r\n  \"extra_chargevalue\": [],\r\n\r\n  \"terms_condition\": [\"Payment within 30 days\"],\r\n  \"type_hidden\": \"Sales\",\r\n\r\n  \"is_newed\": 0,\r\n  \"renewal_date\": null,\r\n\r\n  \"currentdate\": \"2026-02-03\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/sales/update/4480",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "sales",
+            "update",
+            "4480"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete salesorder",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3NzAwMDk0ODIsImV4cCI6MTc3MTIxOTA4Mn0.mkDC4t6P1A9VohqlX2kXxuTiZOMc1RUs7VboBbgCePQ",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"opp_name\": \"CRM Opportunity\",\r\n  \"subject\": \"Updated Quotation\",\r\n  \"contact_name\": \"Mahesh Jha\",\r\n  \"owner\": \"Admin\",\r\n\r\n  \"org_name\": \"Allegient Services Pvt Ltd\",\r\n   \"org_id_act\": \"007\",\r\n   \"cnt_id_act\": \"008\",\r\n\r\n  \"quote_id\": 5825,\r\n  \"opportunity_id\": 5825,\r\n\r\n  \"po_no\": \"7770\",\r\n  \"po_date\": \"2026-02-02\",\r\n  \"status\": \"Negotiation\",\r\n\r\n  \"carrier\": \"fedex\",\r\n  \"courier_docket_no\": \"DK12345\",\r\n\r\n  \"sub_total\": \"50,000\",\r\n  \"after_discount\": \"45,000\",\r\n  \"overallDiscount\": \"10\",\r\n  \"discountType\": \"percentage\",\r\n\r\n  \"advance_payment\": \"0\",\r\n\r\n  \"terms_condition\": [\r\n    \"Payment within 30 days\"\r\n  ],\r\n\r\n  \"currentdate\": \"2026-02-02\",\r\n  \"is_newed\": 0,\r\n  \"renewal_date\": \"2026-03-31\",\r\n\r\n  \"product_name\": [\"CRM Software\"],\r\n  \"hsn_sac\": [\"998313\"],\r\n  \"sku\": [\"CRM-001\"],\r\n  \"quantity\": [1],\r\n  \"unit_price\": [\"50,000\"],\r\n  \"total\": [\"50,000\"],\r\n  \"gst\": [\"18\"],\r\n  \"pro_description\": [\"CRM License\"],\r\n\r\n  \"total_orc\": \"0\"\r\n}\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/sales/4480/4481",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "sales",
+            "4480",
+            "4481"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete bulk salesorder",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3NzAwMDk0ODIsImV4cCI6MTc3MTIxOTA4Mn0.mkDC4t6P1A9VohqlX2kXxuTiZOMc1RUs7VboBbgCePQ",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"opp_name\": \"CRM Opportunity\",\r\n  \"subject\": \"Updated Quotation\",\r\n  \"contact_name\": \"Mahesh Jha\",\r\n  \"owner\": \"Admin\",\r\n\r\n  \"org_name\": \"Allegient Services Pvt Ltd\",\r\n   \"org_id_act\": \"007\",\r\n   \"cnt_id_act\": \"008\",\r\n\r\n  \"quote_id\": 5825,\r\n  \"opportunity_id\": 5825,\r\n\r\n  \"po_no\": \"7770\",\r\n  \"po_date\": \"2026-02-02\",\r\n  \"status\": \"Negotiation\",\r\n\r\n  \"carrier\": \"fedex\",\r\n  \"courier_docket_no\": \"DK12345\",\r\n\r\n  \"sub_total\": \"50,000\",\r\n  \"after_discount\": \"45,000\",\r\n  \"overallDiscount\": \"10\",\r\n  \"discountType\": \"percentage\",\r\n\r\n  \"advance_payment\": \"0\",\r\n\r\n  \"terms_condition\": [\r\n    \"Payment within 30 days\"\r\n  ],\r\n\r\n  \"currentdate\": \"2026-02-02\",\r\n  \"is_newed\": 0,\r\n  \"renewal_date\": \"2026-03-31\",\r\n\r\n  \"product_name\": [\"CRM Software\"],\r\n  \"hsn_sac\": [\"998313\"],\r\n  \"sku\": [\"CRM-001\"],\r\n  \"quantity\": [1],\r\n  \"unit_price\": [\"50,000\"],\r\n  \"total\": [\"50,000\"],\r\n  \"gst\": [\"18\"],\r\n  \"pro_description\": [\"CRM License\"],\r\n\r\n  \"total_orc\": \"0\"\r\n}\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/sales/delete-bulk",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "sales",
+            "delete-bulk"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "view salesorder",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MzIyLCJlbWFpbCI6Im1wQGFsbGVnaWVudHNlcnZpY2VzLmNvbSIsInR5cGUiOiJhZG1pbiIsInN1Yl9kb21haW4iOiJjc3QiLCJpYXQiOjE3NzAwMDk0ODIsImV4cCI6MTc3MTIxOTA4Mn0.mkDC4t6P1A9VohqlX2kXxuTiZOMc1RUs7VboBbgCePQ",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"opp_name\": \"CRM Opportunity\",\r\n  \"subject\": \"Updated Quotation\",\r\n  \"contact_name\": \"Mahesh Jha\",\r\n  \"owner\": \"Admin\",\r\n\r\n  \"org_name\": \"Allegient Services Pvt Ltd\",\r\n   \"org_id_act\": \"007\",\r\n   \"cnt_id_act\": \"008\",\r\n\r\n  \"quote_id\": 5825,\r\n  \"opportunity_id\": 5825,\r\n\r\n  \"po_no\": \"7770\",\r\n  \"po_date\": \"2026-02-02\",\r\n  \"status\": \"Negotiation\",\r\n\r\n  \"carrier\": \"fedex\",\r\n  \"courier_docket_no\": \"DK12345\",\r\n\r\n  \"sub_total\": \"50,000\",\r\n  \"after_discount\": \"45,000\",\r\n  \"overallDiscount\": \"10\",\r\n  \"discountType\": \"percentage\",\r\n\r\n  \"advance_payment\": \"0\",\r\n\r\n  \"terms_condition\": [\r\n    \"Payment within 30 days\"\r\n  ],\r\n\r\n  \"currentdate\": \"2026-02-02\",\r\n  \"is_newed\": 0,\r\n  \"renewal_date\": \"2026-03-31\",\r\n\r\n  \"product_name\": [\"CRM Software\"],\r\n  \"hsn_sac\": [\"998313\"],\r\n  \"sku\": [\"CRM-001\"],\r\n  \"quantity\": [1],\r\n  \"unit_price\": [\"50,000\"],\r\n  \"total\": [\"50,000\"],\r\n  \"gst\": [\"18\"],\r\n  \"pro_description\": [\"CRM License\"],\r\n\r\n  \"total_orc\": \"0\"\r\n}\r\n"
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/v1/sales/view/4474",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "sales",
+            "view",
+            "4474"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseURL",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
