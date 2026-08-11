@@ -1,0 +1,972 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.YouTubeURL }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b25fd282-eecb-4db4-aa7b-0b461e42efb7",
+      "name": "Has YouTube URL?2",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -528,
+        1152
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.YouTubeURL }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "9a9f64fa-31e7-496e-9631-1f6ed7a3fd91",
+      "name": "Fetch Channel Page1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -304,
+        1056
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Resolve each creator's YouTube channel to its RSS feed URL.\nconst pages = $input.all();\nconst creators = $('Has YouTube URL?2').all();\nconst out = [];\n\nfor (let i = 0; i < pages.length; i++) {\n  const html = (pages[i].json && (pages[i].json.data || pages[i].json.body)) || '';\n  const url = (creators[i] && creators[i].json.YouTubeURL) || '';\n  let channelId = '';\n\n  if (url.includes('/channel/')) {\n    channelId = url.split('/channel/')[1].split('/')[0].split('?')[0];\n  } else {\n    const m = html.match(/\"browseId\":\"(UC[\\w-]{22})\"/)?.[1] ||\n              html.match(/\"externalId\":\"(UC[\\w-]{22})\"/)?.[1] ||\n              html.match(/meta itemprop=\"identifier\" content=\"(UC[\\w-]{22})\"/)?.[1] ||\n              html.match(/href=\"https:\\/\\/www\\.youtube\\.com\\/channel\\/(UC[\\w-]{22})\"/)?.[1] ||\n              html.match(/(UC[\\w-]{22})/)?.[1];\n    if (m) channelId = m;\n  }\n\n  if (channelId && !channelId.startsWith('UC') && channelId.length === 22) {\n    channelId = 'UC' + channelId;\n  }\n\n  if (!channelId) continue;\n\n  out.push({\n    json: {\n      Creator: creators[i] ? creators[i].json.Creator : '',\n      Category: creators[i] ? creators[i].json.Category : '',\n      Priority: creators[i] ? creators[i].json.Priority : '',\n      channelId,\n      rssUrl: `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`\n    }\n  });\n}\n\nreturn out;"
+      },
+      "id": "27b9c57f-b897-4a44-a831-ae82c4cdda03",
+      "name": "Build YouTube RSS URL2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -80,
+        1056
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "0503c19d-9e28-459f-9518-ebab53d6ffcc",
+      "name": "Parse RSS XML2",
+      "type": "n8n-nodes-base.xml",
+      "typeVersion": 1,
+      "position": [
+        368,
+        1056
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Keep only videos published in the last 48 hours\nconst creator = $('Build YouTube RSS URL2').item.json.Creator;\nconst category = $('Build YouTube RSS URL2').item.json.Category;\nconst feed = $json.feed || {};\nconst entries = Array.isArray(feed.entry) ? feed.entry : (feed.entry ? [feed.entry] : []);\nconst cutoff = Date.now() - 48 * 60 * 60 * 1000;\n\nconst results = [];\nfor (const e of entries) {\n  const published = new Date(e.published).getTime();\n  if (published >= cutoff) {\n    results.push({\n      json: {\n        creator,\n        category,\n        title: e.title,\n        videoUrl: e.link && e.link.$ ? e.link.$.href : '',\n        published: e.published\n      }\n    });\n  }\n}\nreturn results.length ? results : [];"
+      },
+      "id": "588e796a-0702-4c78-9020-e17518719de8",
+      "name": "Extract Recent Videos2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        592,
+        1056
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "videos",
+        "options": {}
+      },
+      "id": "997c9f0d-e552-4bf4-96bf-3f313977c960",
+      "name": "Combine All Videos2",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        816,
+        1056
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const videos = $json.videos || [];\nconst listText = videos.map((v, i) => `${i+1}. [${v.category}] ${v.creator}: \"${v.title}\" (${v.published})`).join('\\n');\n\nconst prompt = `Yeh AI/tech creators ke last 48 hours ke video titles hain:\\n\\n${listText}\\n\\nInme se sabse zyada viral banne wala AI news/topic pick karo Indian AI content creator ke liye jo daily Instagram/YouTube Reel banata hai. Return ONLY valid JSON, no markdown fences, no preamble, in this exact shape:\\n{\\n  \\\"TopTopic\\\": \\\"string\\\",\\n  \\\"Hook\\\": \\\"string (Hinglish, under 15 words, scroll-stopping)\\\",\\n  \\\"Format\\\": \\\"string (talking-head | broll-montage | meme-style | carousel)\\\",\\n  \\\"ViralScore\\\": number (1-10)\\n}`;\n\nreturn [{ json: { prompt, videos } }];"
+      },
+      "id": "481b0606-c80d-4415-be0f-7a1e474270ee",
+      "name": "Build Trend Analysis Prompt2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        1056
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({contents:[{parts:[{text:$json.prompt}]}]}) }}",
+        "options": {}
+      },
+      "id": "27e443a3-8fec-42a1-8915-0a81a0ca4463",
+      "name": "AI Trend Analysis (Gemini)1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1264,
+        1056
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "92dErnw5Hw0ODvIh",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\nconst clean = raw.replace(/```json|```/g, '').trim();\nlet parsed;\ntry { parsed = JSON.parse(clean); } catch (e) { parsed = { TopTopic: '', Hook: '', Format: '', ViralScore: 0 }; }\n\nreturn [{\n  json: {\n    TopTopic: parsed.TopTopic || '',\n    Hook: parsed.Hook || '',\n    Format: parsed.Format || '',\n    ViralScore: parsed.ViralScore || 0\n  }\n}];"
+      },
+      "id": "b3be6b2f-333b-4569-a896-96f8fee5ed57",
+      "name": "Parse Trend Analysis JSON2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1488,
+        1056
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({contents:[{parts:[{text:`Topic: ${$json.TopTopic}\\nHook: ${$json.Hook}\\nFormat: ${$json.Format}\\n\\nEk 30-45 second Instagram/YouTube Reel ka pura Hindi (Hinglish) script likho is topic aur hook par based, ${$json.Format} format ke hisaab se. Return ONLY the script text, no preamble, no markdown.`}]}]}) }}",
+        "options": {}
+      },
+      "id": "b2995c06-83f4-479b-bf36-add3e78e639f",
+      "name": "AI Script Generation (Gemini)1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1712,
+        1056
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "92dErnw5Hw0ODvIh",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.candidates?.[0]?.content?.parts?.[0]?.text || '';\nreturn [{\n  json: {\n    ...$('Parse Trend Analysis JSON2').item.json,\n    ScriptHindi: raw.trim()\n  }\n}];"
+      },
+      "id": "42a17635-9393-4b1f-aa8d-4a11254344f3",
+      "name": "Parse Script Response2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1936,
+        1056
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({contents:[{parts:[{text:`Is Hindi reel script ko 4-6 scenes mein todo aur har scene ke liye ek Veo3 video-generation prompt (English, cinematic, detailed) banao:\\n\\n${$json.ScriptHindi}\\n\\nReturn ONLY valid JSON, no markdown fences: {\\\"scenes\\\": [{\\\"sceneNumber\\\": 1, \\\"veoPrompt\\\": \\\"string\\\"}], \\\"summary\\\": \\\"2-3 line plain summary of the whole sequence\\\"}`}]}]}) }}",
+        "options": {}
+      },
+      "id": "4e066aee-f2a0-497b-a280-97a4944badfa",
+      "name": "AI Veo Prompt Generation (Gemini)1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2160,
+        1056
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "92dErnw5Hw0ODvIh",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\nconst clean = raw.replace(/```json|```/g, '').trim();\nlet parsed;\ntry { parsed = JSON.parse(clean); } catch (e) { parsed = { scenes: [], summary: '' }; }\n\nconst prev = $('Parse Script Response2').item.json;\nconst today = new Date().toISOString().split('T')[0];\n\nconst reportText = `Date: ${today}\\nTopic: ${prev.TopTopic}\\nHook: ${prev.Hook}\\nFormat: ${prev.Format}\\nViral Score: ${prev.ViralScore}/10\\nStatus: Pending Manual Render\\n\\nScript:\\n${prev.ScriptHindi}\\n\\nVeo Prompts Summary:\\n${parsed.summary}`;\n\nreturn [{\n  json: {\n    Date: today,\n    TopTopic: prev.TopTopic,\n    Hook: prev.Hook,\n    Format: prev.Format,\n    ViralScore: prev.ViralScore,\n    ScriptHindi: prev.ScriptHindi,\n    VeoPromptsSummary: parsed.summary || '',\n    VeoScenesJson: JSON.stringify(parsed.scenes || []),\n    Status: 'Pending Manual Render',\n    ReportText: reportText\n  }\n}];"
+      },
+      "id": "dc4f866d-12c8-4f09-9d72-f7bd90118ba8",
+      "name": "Build Report Row2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2384,
+        1056
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1oI4asyYtrzVaSw7xxZtY9E4db9kGPKzsH-cJphUAbPY"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1296791283,
+          "mode": "list",
+          "cachedResultName": "ReportsLog",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oI4asyYtrzVaSw7xxZtY9E4db9kGPKzsH-cJphUAbPY/edit#gid=1296791283"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Date",
+              "lookupValue": "={{ $today.format('YYYY-MM-DD') }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": false
+        }
+      },
+      "id": "a4ca1ef0-8936-4087-b8b3-f2a8abfa7879",
+      "name": "Check Existing Row Today3",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2608,
+        1056
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "BQfmmlISI8vxkMmJ",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.Date }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "1d4eb13b-a692-4c0d-ad95-3ae81f86230a",
+      "name": "Row Exists For Today?2",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2832,
+        1056
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1oI4asyYtrzVaSw7xxZtY9E4db9kGPKzsH-cJphUAbPY"
+        },
+        "sheetName": {
+          "__rl": true,
+          "cachedResultName": "ReportsLog",
+          "mode": "list",
+          "value": "1296791283"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $('Build Report Row2').item.json.Date }}",
+            "TopTopic": "={{ $('Build Report Row2').item.json.TopTopic }}",
+            "Hook": "={{ $('Build Report Row2').item.json.Hook }}",
+            "Format": "={{ $('Build Report Row2').item.json.Format }}",
+            "ViralScore": "={{ $('Build Report Row2').item.json.ViralScore }}",
+            "ScriptHindi": "={{ $('Build Report Row2').item.json.ScriptHindi }}",
+            "VeoPromptsSummary": "={{ $('Build Report Row2').item.json.VeoPromptsSummary }}",
+            "Status": "={{ $('Build Report Row2').item.json.Status }}",
+            "ReportText": "={{ $('Build Report Row2').item.json.ReportText }}"
+          },
+          "matchingColumns": [
+            "Date"
+          ]
+        },
+        "options": {}
+      },
+      "id": "cb12e797-b33f-4d12-9d3e-3675dd632350",
+      "name": "Update Existing Row2",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3056,
+        960
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "BQfmmlISI8vxkMmJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1oI4asyYtrzVaSw7xxZtY9E4db9kGPKzsH-cJphUAbPY"
+        },
+        "sheetName": {
+          "__rl": true,
+          "cachedResultName": "ReportsLog",
+          "mode": "list",
+          "value": "1296791283"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $('Build Report Row2').item.json.Date }}",
+            "TopTopic": "={{ $('Build Report Row2').item.json.TopTopic }}",
+            "Hook": "={{ $('Build Report Row2').item.json.Hook }}",
+            "Format": "={{ $('Build Report Row2').item.json.Format }}",
+            "ViralScore": "={{ $('Build Report Row2').item.json.ViralScore }}",
+            "ScriptHindi": "={{ $('Build Report Row2').item.json.ScriptHindi }}",
+            "VeoPromptsSummary": "={{ $('Build Report Row2').item.json.VeoPromptsSummary }}",
+            "Status": "={{ $('Build Report Row2').item.json.Status }}",
+            "ReportText": "={{ $('Build Report Row2').item.json.ReportText }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TopTopic",
+              "displayName": "TopTopic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Hook",
+              "displayName": "Hook",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Format",
+              "displayName": "Format",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ViralScore",
+              "displayName": "ViralScore",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ScriptHindi",
+              "displayName": "ScriptHindi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "VeoPromptsSummary",
+              "displayName": "VeoPromptsSummary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ReportText",
+              "displayName": "ReportText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "cb8ec6aa-4c8f-4018-9182-c1233b6783a6",
+      "name": "Append New Row2",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3056,
+        1152
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "BQfmmlISI8vxkMmJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "65431ea2-7b24-4652-82e3-f06d9c882c56",
+      "name": "Fetch Instagram (Coming Soon)2",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        1248
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "3694b343-1caf-4801-a3ac-706035d913a7",
+      "name": "Merge Branches2",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        3280,
+        1056
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.rssUrl }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+            },
+            {
+              "name": "Accept",
+              "value": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "cadb82f6-af67-45ac-a8fa-ea928999a64c",
+      "name": "Fetch YouTube RSS2",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        144,
+        1056
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "1447398875",
+        "text": "={{ $('Build Report Row2').item.json.ReportText }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "7c8b308b-53ce-4681-9189-fdc1dbb603ff",
+      "name": "Send Daily Report (Telegram)1",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3504,
+        1056
+      ],
+      "webhookId": "bfdeb62b-184b-458b-990b-fcea5f30f82e",
+      "credentials": {
+        "telegramApi": {
+          "id": "gpWqskPacItfaP0p",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.Active }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.Creator }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4375c954-b483-46aa-afc4-7a7e893525a1",
+      "name": "Filter Active Creators3",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -752,
+        1152
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1oI4asyYtrzVaSw7xxZtY9E4db9kGPKzsH-cJphUAbPY"
+        },
+        "sheetName": {
+          "__rl": true,
+          "cachedResultName": "CreatorDatabase",
+          "mode": "list",
+          "value": "547818875"
+        },
+        "options": {}
+      },
+      "id": "8d72ea8b-28b9-4898-856c-cd264e31c858",
+      "name": "Get Active Creators3",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -976,
+        1152
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "BQfmmlISI8vxkMmJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * *"
+            }
+          ]
+        }
+      },
+      "id": "8c67ec9b-a052-47ff-aa1f-9ec2c4e4ae53",
+      "name": "Daily Trigger 6AM IST3",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1200,
+        1152
+      ]
+    }
+  ],
+  "connections": {
+    "Has YouTube URL?2": {
+      "main": [
+        [
+          {
+            "node": "Fetch Channel Page1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch Instagram (Coming Soon)2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Channel Page1": {
+      "main": [
+        [
+          {
+            "node": "Build YouTube RSS URL2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build YouTube RSS URL2": {
+      "main": [
+        [
+          {
+            "node": "Fetch YouTube RSS2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse RSS XML2": {
+      "main": [
+        [
+          {
+            "node": "Extract Recent Videos2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Recent Videos2": {
+      "main": [
+        [
+          {
+            "node": "Combine All Videos2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine All Videos2": {
+      "main": [
+        [
+          {
+            "node": "Build Trend Analysis Prompt2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Trend Analysis Prompt2": {
+      "main": [
+        [
+          {
+            "node": "AI Trend Analysis (Gemini)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Trend Analysis (Gemini)1": {
+      "main": [
+        [
+          {
+            "node": "Parse Trend Analysis JSON2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Trend Analysis JSON2": {
+      "main": [
+        [
+          {
+            "node": "AI Script Generation (Gemini)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Script Generation (Gemini)1": {
+      "main": [
+        [
+          {
+            "node": "Parse Script Response2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Script Response2": {
+      "main": [
+        [
+          {
+            "node": "AI Veo Prompt Generation (Gemini)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Veo Prompt Generation (Gemini)1": {
+      "main": [
+        [
+          {
+            "node": "Build Report Row2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Report Row2": {
+      "main": [
+        [
+          {
+            "node": "Check Existing Row Today3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Existing Row Today3": {
+      "main": [
+        [
+          {
+            "node": "Row Exists For Today?2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Row Exists For Today?2": {
+      "main": [
+        [
+          {
+            "node": "Update Existing Row2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append New Row2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Existing Row2": {
+      "main": [
+        [
+          {
+            "node": "Merge Branches2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append New Row2": {
+      "main": [
+        [
+          {
+            "node": "Merge Branches2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Branches2": {
+      "main": [
+        [
+          {
+            "node": "Send Daily Report (Telegram)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch YouTube RSS2": {
+      "main": [
+        [
+          {
+            "node": "Parse RSS XML2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Active Creators3": {
+      "main": [
+        [
+          {
+            "node": "Has YouTube URL?2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Active Creators3": {
+      "main": [
+        [
+          {
+            "node": "Filter Active Creators3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Trigger 6AM IST3": {
+      "main": [
+        [
+          {
+            "node": "Get Active Creators3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp",
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e866b4bd972b1d33614d94a5eefc18c60bee7871889ed644e50d601fce169e43"
+  }
+}
